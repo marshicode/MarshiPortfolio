@@ -9,10 +9,10 @@ type Project = {
   /** Public repository. Leave unset for private code: the source card is hidden. */
   source?: string;
   /** `position` is a Tailwind object-position class; defaults to object-top. */
-  image: { src: string; alt: string; position?: string };
+  image: { src: string; alt: string; position?: string; logo?: boolean };
   description: string;
   features: string[];
-  stack: string[];
+  stack?: string[];
 };
 
 const projects: Project[] = [
@@ -55,6 +55,40 @@ const projects: Project[] = [
       "Runs entirely in the browser, passwords never stored",
     ],
     stack: ["Vite", "React 18", "TypeScript", "CSS", "Vitest"],
+  },
+  {
+    title: "DormO",
+    kind: "Web app · Boarding house management",
+    live: "https://dormo.cloud/",
+    image: {
+      src: "/projects/dormo.png",
+      alt: "DormO dashboard showing occupancy, payments, and utility usage by room",
+    },
+    description:
+      "DormO helps boarding house owners turn room-level electricity and water readings into monthly bills. Tenants can see their charges, and owners can track usage and spot unusual consumption.",
+    features: [
+      "Per-room electricity and water billing",
+      "Tenant access to bills and usage",
+      "Consumption trends and forecasts",
+      "AI-powered anomaly detection",
+    ],
+  },
+  {
+    title: "FITECH",
+    kind: "Web app · Virtual clothing try-on",
+    live: "https://fitech.cloud/",
+    image: {
+      src: "/projects/fitech.png",
+      alt: "",
+      logo: true,
+    },
+    description:
+      "FITECH is a live virtual fitting room. Shoppers tap a shirt’s tag on the scanner to see the garment on themselves in the station’s live camera view.",
+    features: [
+      "Garment selection with a tag scanner",
+      "AI-powered try-on in the live camera view",
+      "Timed sessions with a capture option",
+    ],
   },
 ];
 
@@ -108,7 +142,7 @@ export default function Projects() {
                   alt={project.image.alt}
                   fill
                   sizes="(max-width: 1400px) 96vw, 1340px"
-                  className={`object-cover ${project.image.position ?? "object-top"} transition-transform duration-[1.4s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]`}
+                  className={`${project.image.logo ? "bg-[#100c17] object-contain object-[50%_42%] px-[20%]" : `object-cover ${project.image.position ?? "object-top"}`} transition-transform duration-[1.4s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]`}
                 />
                 <span className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
                 <span className="badge absolute right-3 top-3 px-3.5 py-2 sm:right-5 sm:top-5">
@@ -118,26 +152,30 @@ export default function Projects() {
                 <span className="glass absolute bottom-3 left-3 rounded-[18px] px-4 py-3 sm:inset-x-auto sm:rounded-[22px] sm:bottom-6 sm:left-6 sm:max-w-[520px] sm:px-7 sm:py-7">
                   <span className="label hidden sm:block">{project.kind}</span>
                   <span className="block text-[1.25rem] font-semibold leading-tight tracking-[-0.03em] sm:mt-3 sm:text-[clamp(1.8rem,3vw,2.7rem)] sm:leading-none sm:tracking-[-0.04em]">{project.title}</span>
-                  <span className="mt-4 hidden flex-wrap gap-2 sm:flex">
-                    {project.stack.slice(0, 4).map((t) => (
-                      <span key={t} className="tag">
-                        {t}
-                      </span>
-                    ))}
-                  </span>
+                  {project.stack && (
+                    <span className="mt-4 hidden flex-wrap gap-2 sm:flex">
+                      {project.stack.slice(0, 4).map((t) => (
+                        <span key={t} className="tag">
+                          {t}
+                        </span>
+                      ))}
+                    </span>
+                  )}
                 </span>
               </a>
 
               <div className="grid gap-10 px-4 pb-6 pt-8 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:pb-8">
                 <div className="lg:col-span-5">
                   <p className="body-copy">{project.description}</p>
-                  <ul className="mt-6 flex flex-wrap gap-2" aria-label="Tech stack">
-                    {project.stack.map((t) => (
-                      <li key={t} className="tag">
-                        {t}
-                      </li>
-                    ))}
-                  </ul>
+                  {project.stack && (
+                    <ul className="mt-6 flex flex-wrap gap-2" aria-label="Tech stack">
+                      {project.stack.map((t) => (
+                        <li key={t} className="tag">
+                          {t}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
                 <ul className="grid content-start gap-x-8 sm:grid-cols-2 lg:col-span-6 lg:col-start-7" aria-label="Features">
                   {project.features.map((f) => (
